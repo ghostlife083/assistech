@@ -1,8 +1,393 @@
 {
   "info": {
+    "_postman_id": "8cb1f799-8d44-4124-8ff3-fee3534b12a9",
     "name": "Assistech",
-    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "58132401",
+    "_collection_link": "https://go.postman.co/collection/58132401-8cb1f799-8d44-4124-8ff3-fee3534b12a9?source=collection_link"
   },
+  "item": [
+    {
+      "name": "1 - Criar cliente",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Cadastro criado\", () => pm.response.to.have.status(201));",
+              "if (pm.response.code === 201) pm.collectionVariables.set(\"clienteId\", pm.response.json().id);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nome\": \"Bruno Campelo\",\n  \"email\": \"bruno@example.com\",\n  \"telefone\": \"83999999999\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/clientes",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "clientes"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "2 - Cadastrar equipamento",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Cadastro criado\", () => pm.response.to.have.status(201));",
+              "if (pm.response.code === 201) pm.collectionVariables.set(\"equipamentoId\", pm.response.json().id);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"tipo\": \"Notebook\",\n  \"marca\": \"Acer\",\n  \"modelo\": \"Nitro V15\",\n  \"clienteId\": \"{{clienteId}}\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/equipamentos",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "equipamentos"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "3 - Abrir ordem",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Cadastro criado\", () => pm.response.to.have.status(201));",
+              "if (pm.response.code === 201) pm.collectionVariables.set(\"ordemId\", pm.response.json().id);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"equipamentoId\": \"{{equipamentoId}}\",\n  \"defeito\": \"Não liga\",\n  \"valor\": 150\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/ordens",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "ordens"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Status - EM_ANALISE",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"EM_ANALISE\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/ordens/{{ordemId}}/status",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "ordens",
+            "{{ordemId}}",
+            "status"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Status - AGUARDANDO_APROVACAO",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"AGUARDANDO_APROVACAO\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/ordens/{{ordemId}}/status",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "ordens",
+            "{{ordemId}}",
+            "status"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Status - EM_MANUTENCAO",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"EM_MANUTENCAO\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/ordens/{{ordemId}}/status",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "ordens",
+            "{{ordemId}}",
+            "status"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Status - FINALIZADO",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"FINALIZADO\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/ordens/{{ordemId}}/status",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "ordens",
+            "{{ordemId}}",
+            "status"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Consultar ordens do cliente",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/ordens?clienteId={{clienteId}}&status=FINALIZADO",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "ordens"
+          ],
+          "query": [
+            {
+              "key": "clienteId",
+              "value": "{{clienteId}}"
+            },
+            {
+              "key": "status",
+              "value": "FINALIZADO"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Listar clientes",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/clientes",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "clientes"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Listar equipamentos",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/equipamentos",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "equipamentos"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Listar ordens",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/ordens",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "ordens"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "finalizar ordem recebida",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Bloqueia a finalização antecipada\", function () {",
+              "    pm.response.to.have.status(409);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PATCH",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"status\": \"FINALIZADO\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/ordens/{{ordemId}}/status",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "ordens",
+            "{{ordemId}}",
+            "status"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "conferir que ordem comtinua recebdida",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"A consulta retorna 200 OK\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"A ordem continua em RECEBIDO\", function () {",
+              "    pm.expect(pm.response.json().status).to.eql(\"RECEBIDO\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/ordens/{{ordemId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "ordens",
+            "{{ordemId}}"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
   "variable": [
     {
       "key": "baseUrl",
@@ -19,195 +404,6 @@
     {
       "key": "ordemId",
       "value": ""
-    }
-  ],
-  "item": [
-    {
-      "name": "1 - Criar cliente",
-      "request": {
-        "method": "POST",
-        "header": [
-          {
-            "key": "Content-Type",
-            "value": "application/json"
-          }
-        ],
-        "url": "{{baseUrl}}/clientes",
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"nome\": \"Bruno Campelo\",\n  \"email\": \"bruno@example.com\",\n  \"telefone\": \"83999999999\"\n}"
-        }
-      },
-      "event": [
-        {
-          "listen": "test",
-          "script": {
-            "type": "text/javascript",
-            "exec": [
-              "pm.test(\"Cadastro criado\", () => pm.response.to.have.status(201));",
-              "if (pm.response.code === 201) pm.collectionVariables.set(\"clienteId\", pm.response.json().id);"
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "name": "2 - Cadastrar equipamento",
-      "request": {
-        "method": "POST",
-        "header": [
-          {
-            "key": "Content-Type",
-            "value": "application/json"
-          }
-        ],
-        "url": "{{baseUrl}}/equipamentos",
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"tipo\": \"Notebook\",\n  \"marca\": \"Acer\",\n  \"modelo\": \"Nitro V15\",\n  \"clienteId\": \"{{clienteId}}\"\n}"
-        }
-      },
-      "event": [
-        {
-          "listen": "test",
-          "script": {
-            "type": "text/javascript",
-            "exec": [
-              "pm.test(\"Cadastro criado\", () => pm.response.to.have.status(201));",
-              "if (pm.response.code === 201) pm.collectionVariables.set(\"equipamentoId\", pm.response.json().id);"
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "name": "3 - Abrir ordem",
-      "request": {
-        "method": "POST",
-        "header": [
-          {
-            "key": "Content-Type",
-            "value": "application/json"
-          }
-        ],
-        "url": "{{baseUrl}}/ordens",
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"equipamentoId\": \"{{equipamentoId}}\",\n  \"defeito\": \"Não liga\",\n  \"valor\": 150\n}"
-        }
-      },
-      "event": [
-        {
-          "listen": "test",
-          "script": {
-            "type": "text/javascript",
-            "exec": [
-              "pm.test(\"Cadastro criado\", () => pm.response.to.have.status(201));",
-              "if (pm.response.code === 201) pm.collectionVariables.set(\"ordemId\", pm.response.json().id);"
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "name": "Status - EM_ANALISE",
-      "request": {
-        "method": "PATCH",
-        "header": [
-          {
-            "key": "Content-Type",
-            "value": "application/json"
-          }
-        ],
-        "url": "{{baseUrl}}/ordens/{{ordemId}}/status",
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"status\": \"EM_ANALISE\"\n}"
-        }
-      }
-    },
-    {
-      "name": "Status - AGUARDANDO_APROVACAO",
-      "request": {
-        "method": "PATCH",
-        "header": [
-          {
-            "key": "Content-Type",
-            "value": "application/json"
-          }
-        ],
-        "url": "{{baseUrl}}/ordens/{{ordemId}}/status",
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"status\": \"AGUARDANDO_APROVACAO\"\n}"
-        }
-      }
-    },
-    {
-      "name": "Status - EM_MANUTENCAO",
-      "request": {
-        "method": "PATCH",
-        "header": [
-          {
-            "key": "Content-Type",
-            "value": "application/json"
-          }
-        ],
-        "url": "{{baseUrl}}/ordens/{{ordemId}}/status",
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"status\": \"EM_MANUTENCAO\"\n}"
-        }
-      }
-    },
-    {
-      "name": "Status - FINALIZADO",
-      "request": {
-        "method": "PATCH",
-        "header": [
-          {
-            "key": "Content-Type",
-            "value": "application/json"
-          }
-        ],
-        "url": "{{baseUrl}}/ordens/{{ordemId}}/status",
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"status\": \"FINALIZADO\"\n}"
-        }
-      }
-    },
-    {
-      "name": "Consultar ordens do cliente",
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": "{{baseUrl}}/ordens?clienteId={{clienteId}}&status=FINALIZADO"
-      }
-    },
-    {
-      "name": "Listar clientes",
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": "{{baseUrl}}/clientes"
-      }
-    },
-    {
-      "name": "Listar equipamentos",
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": "{{baseUrl}}/equipamentos"
-      }
-    },
-    {
-      "name": "Listar ordens",
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": "{{baseUrl}}/ordens"
-      }
     }
   ]
 }
